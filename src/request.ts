@@ -123,6 +123,15 @@ export function toolBareName(native: string): string | null {
     : null;
 }
 
+/**
+ * The host tool a native call names, or null when it names none. A call may use the prefixed name the request offered,
+ * or the bare name itself: a model copies a bare name from text such as a tool_search result.
+ */
+export function resolveToolName(native: string, toolNames: readonly string[]): string | null {
+  const bare = toolBareName(native) ?? native;
+  return toolNames.includes(bare) ? bare : null;
+}
+
 const BANNED_TOP_LEVEL = ["oneOf", "allOf", "anyOf"] as const;
 
 /**

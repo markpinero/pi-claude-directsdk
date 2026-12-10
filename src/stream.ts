@@ -70,7 +70,7 @@ import {
   replayCacheControl,
   buildRequestBody,
   checkEnvConflicts,
-  toolBareName,
+  resolveToolName,
   writeRequestFiles,
 } from "./request.js";
 import {
@@ -907,8 +907,8 @@ async function executeCall(
     for (const block of calls) {
       const raw = block as unknown as Record<string, unknown>;
       const name = typeof raw["name"] === "string" ? raw["name"] : "";
-      const bare = toolBareName(name);
-      if (!bare || !build.toolNames.includes(bare)) {
+      const bare = resolveToolName(name, build.toolNames);
+      if (bare === null) {
         throw new DirectSdkError(
           "native",
           "Native returned a tool outside the current host inventory",
